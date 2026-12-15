@@ -1,14 +1,11 @@
 {
-  "name": "pong",
-  "version": "0.0.0",
-  "description": "Pong with 3js",
-  "main": "index.js",
+  "name": "leap-pong",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
   },
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "express": "^3.5.1"
+  "devDependencies": {
+    "wrangler": "^4.0.0"
   }
 }
