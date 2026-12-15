@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hacker Pong</title>
+  <meta name="description" content="Pong for the Leap Motion, built at a Hack Reactor hackathon in 2014. Revived in 2026 with mouse, touch and keyboard controls.">
+  <link rel="stylesheet" href="styles/main.css">
+
+  <script src="vendor/three-r66.js"></script>
+  <script src="vendor/jquery-2.1.4.min.js"></script>
+  <script src="vendor/leap-1.1.1.min.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/helpers.js"></script>
+
+  <script src="src/extras/libs/tween.min.js"></script>
+  <script src="src/extras/Sparks.js"></script>
+
+  <script src="src/extras/shaders/CopyShader.js"></script>
+  <script src="src/extras/shaders/FilmShader.js"></script>
+  <script src="src/extras/shaders/FocusShader.js"></script>
+  <script src="src/extras/shaders/HorizontalBlurShader.js"></script>
+  <script src="src/extras/shaders/TriangleBlurShader.js"></script>
+  <script src="src/extras/shaders/VerticalBlurShader.js"></script>
+
+  <script src="src/extras/postprocessing/EffectComposer.js"></script>
+  <script src="src/extras/postprocessing/RenderPass.js"></script>
+  <script src="src/extras/postprocessing/ShaderPass.js"></script>
+  <script src="src/extras/postprocessing/MaskPass.js"></script>
+  <script src="src/extras/postprocessing/BloomPass.js"></script>
+  <script src="src/extras/postprocessing/FilmPass.js"></script>
+  <script src="src/particles.js"></script>
+
+  <script type="x-shader/x-vertex" id="vertexshader">
+
+  attribute float size;
+  attribute vec3 pcolor;
+
+  varying vec3 vColor;
+
+  void main() {
+    vColor = pcolor;
+    vec4 mvPosition = modelViewMatrix * vec4( position, 1.0 );
+    gl_PointSize = size * ( 200.0 / length( mvPosition.xyz ) );
+    gl_Position = projectionMatrix * mvPosition;
+  }
+
+  </script>
+
+  <script type="x-shader/x-fragment" id="fragmentshader">
+  uniform sampler2D texture;
+  varying vec3 vColor;
+  void main() {
+    vec4 outColor = texture2D( texture, gl_PointCoord );
+    gl_FragColor = outColor * vec4( vColor, 1.0 );
+  }
+
+  </script>
+</head>
+<body>
+  <main>
+    <h1 id="level">Level 1</h1>
+    <div id="gamebox"></div>
+    <p class="hint">Score on the yellow paddle to level up. Get scored on and you drop a level. Control: <span id="mode">Keyboard</span></p>
+    <table class="controls">
+      <tr><td>Mouse / touch</td><td>Move over the court</td></tr>
+      <tr><td>W / S or &uarr; / &darr;</td><td>Up and down</td></tr>
+      <tr><td>L</td><td>Leap Motion mode (needs the Leap service running)</td></tr>
+      <tr><td>K</td><td>Keyboard mode</td></tr>
+      <tr><td>C</td><td>Hack, change camera</td></tr>
+    </table>
+    <p class="about">Built in two days at the Hack Reactor cohort 11 hackathon, April 2014, by pixel. Revived 2026. <a href="https://github.com/MrNice/leap-pong">Source</a></p>
+  </main>
+  <script src="src/pong.js"></script>
+</body>
+</html>

@@ -1,21 +1,22 @@
-### Update: You can now play it at
-#### <http://mrnice.github.io/leap-pong/>
-Hey everyone, you should play some pong!
+# Hacker Pong (leap-pong), revived
 
-To Play:
+Pong for the Leap Motion, built in two days at the Hack Reactor cohort 11 hackathon (April 2014).
+Original: https://github.com/MrNice/leap-pong
 
-Leap Motion Mode: Hit L on your keyboard, then use one finger to move the blue paddle.
+Play: https://pixelicious.com/leap-pong/
 
-Keyboard Mode: W/S move up/down.
+## What changed in the 2026 revival
 
-To get started:
-Clone the repo and, from the root directory, run:
+- Music removed (Howler and focus.mp3 are gone).
+- Libraries vendored over HTTPS: three.js r66 (unminified; the npm r66 min build no longer parses), jQuery 2.1.4, leapjs 1.1.1.
+- Fixed 60 Hz timestep, so 120/144 Hz screens don't double the speed.
+- Mouse and touch: the paddle follows the pointer over the court. Arrow keys work alongside W/S.
+- Leap Motion still works if the Leap / Ultraleap service exposes its WebSocket on 127.0.0.1:6437. Press L.
+- Ball no longer sticks to a wall when it overshoots.
+- Canvas scales to fit the window.
+- Unused three.js extras, bower_components, server and Azure deploy files dropped.
 
-python -m SimpleHTTPServer
+## Run and deploy
 
-Then point your browser to localhost:8000 in order to play.
-
-I made this @HackReactor's two day hackathon. Because of the way I structured it, I'm having trouble deploying it on Windows Azure (where I have credits).
-
-Level 3 music:
-Focus, by Chipzel, from Super Hexagon (which you should buy)
+    npx wrangler dev       # local
+    npx wrangler deploy    # pixelicious.com/leap-pong* route + workers.dev
