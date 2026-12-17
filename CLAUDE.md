@@ -10,3 +10,4 @@
 - The reviewer is always a different model from the designer.
 - Never hand Nicholas a mechanical step.
 - Anything that runs unattended, keeps state, watches, alerts or needs a dashboard follows the fedora-service skill (rootless Podman + Quadlet on Fedora, Cloudflare Access, /healthz and /status, ntfy, restic).
+- Keep work moving (Nicholas, 12-17): end every turn with one line `WAITING-ON:` and exactly one of `next-step <step>`/`nothing` (idle: do the step now), `Nicholas <packet link>`, `PR/CI <link>`, `thread <link>`, `machine <name> online`, `time <ISO>`. Questions for him go in packets; medium and large blockers also page him (email + ntfy, one link, the one next step). A loose end he had to hunt is a logged bug. See the keep-work-moving skill.
